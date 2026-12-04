@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Central de Gestão PCP - Cereal Ouro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-topbar: #213726;
+      --gold-primary: #d9b04c;
+      --gold-hover: #c59b38;
+      --text-light: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.78);
+      --glass-bg: rgba(44, 48, 34, 0.56);
+      --glass-panel: rgba(22, 36, 25, 0.88);
+      --glass-border: rgba(255, 255, 255, 0.28);
+      --input-border: rgba(235, 210, 140, 0.55);
+      --error: #ff7676;
+      --bg-image: url("file:///C:/Users/samuel.oliveira/CEREAL%20OURO%20SEMENTES%20LTDA/DIR%20OP%20-%20Documentos/06%20-%20PCP/20%20-%20Cont.%20Safra%20Sementes/Safra%2026_27/01%20-%20Monitoramento/Gest%C3%A3o%20PCP/Diversos/Login/Gemini_Generated_Image_7yid5p7yid5p7yid%20(1).jpeg");
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: #162419;
+      user-select: none;
+      -webkit-user-select: none;
+      caret-color: transparent;
+    }
+
+    input {
+      user-select: text;
+      -webkit-user-select: text;
+      caret-color: var(--text-light);
+    }
+
+    .topbar {
+      background-color: var(--bg-topbar);
+      height: 36px;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative;
+      z-index: 30;
+      flex-shrink: 0;
+    }
+
+    .topbar__day {
+      color: var(--gold-primary);
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .topbar__date {
+      color: var(--text-light);
+      font-weight: 400;
+    }
+
+    .login-stage {
+      flex: 1;
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(16, 30, 18, 0.84) 0%, rgba(16, 30, 18, 0.48) 48%, rgba(16, 30, 18, 0.35) 100%),
+        var(--bg-image) center / cover no-repeat;
+    }
+
+    .login-container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 40px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+    }
+
+    .brand-showcase {
+      max-width: 540px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .brand-logo {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .brand-logo__img {
+      max-width: 220px;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .brand-logo__badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(22, 36, 25, 0.72);
+      border: 1px solid rgba(217, 176, 76, 0.45);
+      color: #f3d27a;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .system-title {
+      font-size: clamp(2rem, 3.2vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .system-subtitle {
+      font-size: clamp(1.25rem, 2vw, 1.65rem);
+      font-weight: 400;
+      color: #d6ba6a;
+      margin-top: 6px;
+    }
+
+    .system-caption {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 18px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 410px;
+      padding: 36px 34px;
+      border-radius: 16px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    .auth-card::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 20%;
+      right: 20%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 232, 165, 0.85), transparent);
+    }
+
+    .auth-card__title {
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .auth-form {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .field {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field__icon {
+      position: absolute;
+      left: 14px;
+      width: 18px;
+      height: 18px;
+      stroke: rgba(255, 255, 255, 0.72);
+      pointer-events: none;
+    }
+
+    .field__input {
+      width: 100%;
+      height: 46px;
+      padding: 0 16px 0 42px;
+      border-radius: 8px;
+      border: 1px solid var(--input-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-light);
+      font-family: inherit;
+      font-size: 0.925rem;
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .field__input::placeholder {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .field__input:focus {
+      border-color: #f3d27a;
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .btn-submit {
+      margin-top: 4px;
+      height: 46px;
+      border: none;
+      border-radius: 999px;
+      background-color: var(--gold-primary);
+      color: #172419;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.15s;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--gold-hover);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    .auth-msg {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      background: var(--glass-panel);
+      border: 1px solid var(--glass-border);
+      color: var(--text-light);
+    }
+
+    .auth-msg.err {
+      border-color: rgba(255, 118, 118, 0.7);
+      color: var(--error);
+    }
+
+    @media (max-width: 900px) {
+      .login-container {
+        flex-direction: column;
+        padding: 32px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <time id="current-date" datetime="2026-12-04">
+      <span class="topbar__day">SEXTA-FEIRA,</span>
+      <span class="topbar__date">04 DEZEMBRO 2026</span>
+    </time>
+  </header>
+
+  <main class="login-stage">
+    <div class="login-container">
+      <section class="brand-showcase" aria-labelledby="system-heading">
+        <div class="brand-logo">
+          <img
+            id="brand-logo-img"
+            class="brand-logo__img"
+            src="file:///C:/Users/samuel.oliveira/CEREAL%20OURO%20SEMENTES%20LTDA/DIR%20OP%20-%20Documentos/06%20-%20PCP/20%20-%20Cont.%20Safra%20Sementes/Safra%2026_27/01%20-%20Monitoramento/Gest%C3%A3o%20PCP/Diversos/Login/IMAGEM%20SEMENTES.png"
+            alt="Cereal Ouro Sementes"
+          >
+        </div>
+        <h1 id="system-heading" class="system-title">Central de Gestão PCP</h1>
+        <p class="system-subtitle">Monitoramento de Sementes</p>
+        <p class="system-caption">Login de Acesso</p>
+      </section>
+
+      <section class="auth-card" aria-label="Formulário de autenticação">
+        <h2 class="auth-card__title">Bem-vindo(a)</h2>
+        <form class="auth-form" id="login-form">
+          <div class="field">
+            <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+            <input class="field__input" id="login-email" type="email" name="email" placeholder="E-mail" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <svg class="field__icon" viewBox="0 0 24 24" fill="none" stroke-width="1.8" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2"/>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+            </svg>
+            <input class="field__input" id="login-pass" type="password" name="password" placeholder="Senha" autocomplete="current-password" required>
+          </div>
+
+          <div id="login-feedback" class="auth-msg err" style="display:none"></div>
+
+          <button class="btn-submit" type="submit">Entrar</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script id="embedded-users-data" type="application/json">
+[
+  {
+    "id": "usr-master-01",
+    "nome": "Samuel Oliveira",
+    "email": "samuel.oliveira@cerealouro.com.br",
+    "setor": "PCP / TI",
+    "perfil": "master",
+    "status": "ativo",
+    "senha": "Luc@s1210"
+  }
+]
+  </script>
+
+  <script>
+    (function updateHeaderDate() {
+      const dateEl = document.getElementById('current-date');
+      if (!dateEl) return;
+
+      const now = new Date();
+      const weekdays = ['DOMINGO', 'SEGUNDA-FEIRA', 'TERÇA-FEIRA', 'QUARTA-FEIRA', 'QUINTA-FEIRA', 'SEXTA-FEIRA', 'SÁBADO'];
+      const months = ['JANEIRO', 'FEVEREIRO', 'MARÇO', 'ABRIL', 'MAIO', 'JUNHO', 'JULHO', 'AGOSTO', 'SETEMBRO', 'OUTUBRO', 'NOVEMBRO', 'DEZEMBRO'];
+
+      const dayName = weekdays[now.getDay()];
+      const dayNumber = String(now.getDate()).padStart(2, '0');
+      const monthName = months[now.getMonth()];
+      const year = now.getFullYear();
+
+      dateEl.setAttribute('datetime', now.toISOString().split('T')[0]);
+      dateEl.innerHTML = `<span class="topbar__day">${dayName},</span> <span class="topbar__date">${dayNumber} ${monthName} ${year}</span>`;
+    })();
+
+    (function initLogin() {
+      const SUPABASE_URL = 'https://aaklqpgiuqnhbzobzrax.supabase.co';
+      const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_SYTSj14vVV3YcgBVh-mLow_TPPcpMhj';
+      const SUPABASE_TABLE = 'usuarios_pcp';
+      const KEY_U = 'pcp_db_users_auth_v1';
+      const KEY_S = 'pcp_db_sess_auth_v1';
+
+      const logoImg = document.getElementById('brand-logo-img');
+      if (logoImg) {
+        logoImg.addEventListener('error', () => {
+          const badge = document.createElement('span');
+          badge.className = 'brand-logo__badge';
+          badge.textContent = 'Cereal Ouro Sementes';
+          logoImg.replaceWith(badge);
+        }, { once: true });
+      }
+
+      function getEmbeddedUsers() {
+        try {
+          const el = document.getElementById('embedded-users-data');
+          const parsed = JSON.parse(el ? el.textContent : '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function getUsers() {
+        try {
+          const stored = JSON.parse(localStorage.getItem(KEY_U));
+          return Array.isArray(stored) && stored.length ? stored : getEmbeddedUsers();
+        } catch (e) {
+          return getEmbeddedUsers();
+        }
+      }
+
+      async function refreshUsersFromSupabase() {
+        try {
+          const res = await fetch(SUPABASE_URL + '/rest/v1/' + SUPABASE_TABLE + '?select=*', {
+            headers: {
+              'apikey': SUPABASE_PUBLISHABLE_KEY,
+              'Authorization': 'Bearer ' + SUPABASE_PUBLISHABLE_KEY
+            }
+          });
+          if (!res.ok) return;
+          const rows = await res.json();
+          if (Array.isArray(rows) && rows.length) {
+            localStorage.setItem(KEY_U, JSON.stringify(rows));
+          }
+        } catch (e) {
+          // Mantém a base local/embutida caso esteja offline
+        }
+      }
+
+      const form = document.getElementById('login-form');
+      const feedback = document.getElementById('login-feedback');
+
+      function showError(msg) {
+        feedback.textContent = msg;
+        feedback.style.display = 'block';
+      }
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        feedback.style.display = 'none';
+
+        const email = document.getElementById('login-email').value.trim().toLowerCase();
+        const senha = document.getElementById('login-pass').value;
+        const found = getUsers().find(u => String(u.email || '').toLowerCase() === email);
+
+        if (!found) {
+          showError('E-mail não encontrado na base de usuários.');
+          return;
+        }
+        if (found.status && found.status !== 'ativo') {
+          showError('Usuário com status "' + found.status + '".');
+          return;
+        }
+        if (found.senha !== senha) {
+          showError('Senha incorreta.');
+          return;
+        }
+
+        sessionStorage.setItem(KEY_S, found.id);
+        window.location.href = 'home.html';
+      });
+
+      refreshUsersFromSupabase();
+    })();
+  </script>
+
+</body>
+</html>

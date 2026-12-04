@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base de Usuários · Central de Gestão PCP - Cereal Ouro</title>
+<style>
+  :root{
+    --bg:#f1f4f6;
+    --card:#ffffff;
+    --input:#f8faf9;
+    --border:#d5dde3;
+    --border-hover:#165b33;
+    --fg:#18251e;
+    --muted:#4e6056;
+    --primary:#165b33;
+    --primary-dark:#0f4224;
+    --primary-hover:#124b29;
+    --secondary:#eaf4ee;
+    --secondary-fg:#0f4224;
+    --secondary-border:#c5ddcf;
+    --success:#198754;
+    --error:#c92a2a;
+    --gold-badge:#f6df9e;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--fg);
+    font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:14px;
+    line-height:1.5;
+    user-select:none;
+    -webkit-user-select:none;
+    caret-color:transparent;
+  }
+  input,select,textarea{
+    user-select:text;
+    -webkit-user-select:text;
+    caret-color:var(--fg);
+  }
+  .wrap{max-width:1040px;margin:0 auto;padding:24px 16px 60px}
+  h1,h2,h3{margin:0;font-weight:600;color:var(--primary-dark)}
+  h1{font-size:20px}
+  h2{font-size:15px}
+  .muted{color:var(--muted);font-size:12px}
+  .card{
+    background:var(--card);
+    color:var(--fg);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px;
+    box-shadow:0 2px 10px rgba(15,66,36,0.04);
+  }
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .between{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600}
+  input,select,textarea{
+    width:100%;
+    padding:9px 10px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    background:var(--input);
+    color:var(--fg);
+    font:inherit;
+    font-size:13px;
+    outline:none;
+    transition:border-color .15s ease,box-shadow .15s ease;
+  }
+  input:focus,select:focus,textarea:focus{
+    border-color:var(--border-hover);
+    box-shadow:0 0 0 2px rgba(22,91,51,0.12);
+    background:#ffffff;
+  }
+  button{
+    font:inherit;
+    font-size:13px;
+    font-weight:600;
+    padding:9px 14px;
+    border-radius:8px;
+    border:1px solid transparent;
+    background:var(--primary);
+    color:#ffffff;
+    cursor:pointer;
+    transition:background-color .15s ease,border-color .15s ease;
+  }
+  button:hover{background:var(--primary-hover)}
+  button.sec{
+    background:var(--secondary);
+    color:var(--secondary-fg);
+    border-color:var(--secondary-border);
+  }
+  button.sec:hover{background:#dcf0e4}
+  button.ghost{
+    background:#ffffff;
+    color:var(--fg);
+    border-color:var(--border);
+  }
+  button.ghost:hover{border-color:var(--primary);color:var(--primary)}
+  button.danger{background:var(--error);color:#ffffff}
+  button.danger:hover{background:#b02222}
+  button.sm{padding:5px 9px;font-size:12px;font-weight:500}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{
+    text-align:left;
+    font-size:11px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.03em;
+    color:var(--muted);
+    padding:9px 8px;
+    border-bottom:1px solid var(--border);
+    white-space:nowrap;
+  }
+  td{padding:10px 8px;border-bottom:1px solid #e6ecf0;vertical-align:middle}
+  .scroll{overflow-x:auto}
+  .badge{
+    display:inline-block;
+    font-size:11px;
+    font-weight:600;
+    padding:2px 8px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    background:#f5f8fa;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  .badge.master{
+    background:var(--gold-badge);
+    color:#4a3500;
+    border-color:#e3be59;
+  }
+  .badge.admin{
+    background:var(--secondary);
+    border-color:var(--secondary-border);
+    color:var(--primary);
+  }
+  .perm-tag{
+    display:inline-block;
+    font-size:11px;
+    padding:2px 7px;
+    margin:2px 3px 2px 0;
+    border-radius:6px;
+    background:#eef3f1;
+    color:var(--primary-dark);
+    border:1px solid #d4e2dc;
+  }
+  .pwd-box{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-family:ui-monospace,Consolas,monospace;
+    font-size:12px;
+    background:#f4f7f6;
+    border:1px solid var(--border);
+    padding:3px 8px;
+    border-radius:6px;
+    color:var(--fg);
+  }
+  .pwd-toggle{
+    background:transparent;
+    border:none;
+    color:var(--primary);
+    padding:0 2px;
+    font-size:11px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .pwd-toggle:hover{background:transparent;text-decoration:underline}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);flex-wrap:wrap;margin-top:12px}
+  .tab{
+    padding:8px 14px;
+    border-radius:8px 8px 0 0;
+    font-size:13px;
+    color:var(--muted);
+    cursor:pointer;
+    border:1px solid transparent;
+    border-bottom:none;
+    background:transparent;
+    font-weight:500;
+  }
+  .tab:hover{color:var(--primary);background:transparent}
+  .tab.on{
+    color:var(--primary-dark);
+    font-weight:700;
+    border-color:var(--border);
+    background:var(--card);
+  }
+  .metric{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-top:3px solid var(--primary);
+    border-radius:10px;
+    padding:12px 14px;
+  }
+  .metric b{display:block;font-size:22px;font-weight:700;color:var(--primary-dark)}
+  .metric span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .toast{
+    border-radius:8px;
+    padding:10px 12px;
+    font-size:13px;
+    border:1px solid var(--border);
+    background:var(--card);
+    font-weight:500;
+  }
+  .toast.ok{border-color:#9fd3b5;background:var(--secondary);color:var(--primary-dark)}
+  .toast.err{border-color:#efb3b3;background:#fff2f2;color:var(--error)}
+  .perm{display:flex;gap:8px;align-items:flex-start;padding:7px 0;font-size:13px;margin:0}
+  .perm input{width:auto;margin-top:3px}
+  .perm small{display:block;color:var(--muted);font-size:11px}
+  .logo{
+    width:38px;
+    height:38px;
+    border-radius:9px;
+    background:linear-gradient(135deg,var(--primary),var(--primary-dark));
+    color:#ffffff;
+    display:grid;
+    place-items:center;
+    font-weight:700;
+    font-size:13px;
+    flex-shrink:0;
+  }
+  @media(max-width:720px){
+    .grid2,.grid3{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script id="embedded-users-data" type="application/json">
+[
+  {
+    "id": "usr-master-01",
+    "nome": "Samuel Oliveira",
+    "email": "samuel.oliveira@cerealouro.com.br",
+    "setor": "PCP / TI",
+    "perfil": "master",
+    "status": "ativo",
+    "senha": "Luc@s1210",
+    "perms": [
+      "users.manage",
+      "records.edit",
+      "records.delete",
+      "reports.view",
+      "data.export",
+      "settings.manage",
+      "logs.view"
+    ],
+    "criado": "2026-12-04T08:00:00.000Z"
+  }
+]
+</script>
+
+<script>
+(function(){
+  const SUPABASE_URL = 'https://aaklqpgiuqnhbzobzrax.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_SYTSj14vVV3YcgBVh-mLow_TPPcpMhj';
+
+  const KEY_U = 'pcp_db_users_direct_v1';
+  const KEY_L = 'pcp_db_logs_direct_v1';
+
+  const PERMS = [
+    {id:'users.manage', t:'Gerenciar usuários', d:'Criar, editar, bloquear e excluir contas na base'},
+    {id:'records.edit', t:'Criar e editar registros', d:'Incluir e alterar apontamentos e cadastros PCP'},
+    {id:'records.delete', t:'Excluir registros', d:'Remover registros em definitivo'},
+    {id:'reports.view', t:'Ver relatórios', d:'Acessar indicadores, painéis e consultas'},
+    {id:'data.export', t:'Exportar e importar base', d:'Baixar e restaurar a base de usuários'},
+    {id:'settings.manage', t:'Alterar configurações', d:'Gerenciar parâmetros da base e do sistema'},
+    {id:'logs.view', t:'Consultar auditoria', d:'Ver a trilha de alterações da base'}
+  ];
+
+  const PROFILES = {
+    master: 'Master',
+    admin: 'Administrador',
+    gestor: 'Gestor',
+    operador: 'Operador',
+    visualizador: 'Visualizador'
+  };
+
+  const DEF = {
+    master: PERMS.map(p => p.id),
+    admin: ['users.manage','records.edit','records.delete','reports.view','data.export','logs.view'],
+    gestor: ['records.edit','reports.view'],
+    operador: ['records.edit'],
+    visualizador: ['reports.view']
+  };
+
+  const app = document.getElementById('app');
+  let st = {
+    view: 'usuarios',
+    edit: null,
+    form: null,
+    q: '',
+    lq: '',
+    msg: null,
+    imp: null,
+    revealed: {}
+  };
+
+  const uid = () => 'usr-' + Math.random().toString(36).slice(2,8) + Date.now().toString(36).slice(-4);
+  const now = () => new Date().toISOString();
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const dt = s => s ? new Date(s).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}) : '—';
+
+  function getEmbeddedUsers(){
+    try {
+      const el = document.getElementById('embedded-users-data');
+      const parsed = JSON.parse(el ? el.textContent : '[]');
+      return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function initStore(){
+    if (!localStorage.getItem(KEY_U)) {
+      const base = getEmbeddedUsers();
+      localStorage.setItem(KEY_U, JSON.stringify(base));
+      log('Sistema', 'Base carregada a partir do código HTML', base.length + ' usuário(s)');
+    }
+  }
+
+  const users = () => {
+    try { return JSON.parse(localStorage.getItem(KEY_U)) || []; }
+    catch (e) { return []; }
+  };
+
+  const setUsers = list => localStorage.setItem(KEY_U, JSON.stringify(list));
+  const logs = () => {
+    try { return JSON.parse(localStorage.getItem(KEY_L)) || []; }
+    catch (e) { return []; }
+  };
+
+  function log(ator, acao, alvo){
+    const l = logs();
+    l.unshift({id: uid(), ts: now(), ator, acao, alvo: alvo || ''});
+    localStorage.setItem(KEY_L, JSON.stringify(l.slice(0, 400)));
+  }
+
+  function flash(txt, type){
+    st.msg = {txt, type};
+    render();
+    setTimeout(() => {
+      if (st.msg && st.msg.txt === txt) {
+        st.msg = null;
+        render();
+      }
+    }, 4500);
+  }
+
+  function downloadUpdatedHtml(){
+    const currentUsers = users();
+    const docClone = document.documentElement.cloneNode(true);
+    const dataScript = docClone.querySelector('#embedded-users-data');
+    if (dataScript) {
+      dataScript.textContent = '\n' + JSON.stringify(currentUsers, null, 2) + '\n';
+    }
+    const appContainer = docClone.querySelector('#app');
+    if (appContainer) {
+      appContainer.innerHTML = '';
+    }
+    const htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+    const blob = new Blob([htmlContent], {type: 'text/html;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'base_usuarios_pcp.html';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    log('Operador', 'Arquivo HTML atualizado baixado com a base embutida', currentUsers.length + ' usuário(s)');
+    flash('Arquivo "base_usuarios_pcp.html" baixado com os usuários salvos dentro do código.', 'ok');
+  }
+
+  function header(){
+    const all = users();
+    const ativos = all.filter(x => x.status === 'ativo').length;
+    return '<div class="between" style="padding:4px 0 10px">'
+      + '<div class="row"><div class="logo">PCP</div><div><h1>Banco de Dados de Usuários</h1>'
+      + '<div class="muted">Central de Gestão PCP · Monitoramento de Sementes (' + ativos + ' ativo(s) de ' + all.length + ')</div></div></div>'
+      + '<div class="row">'
+      + '<button class="sec" id="btn-download-html" title="Gera e baixa o arquivo .html com todos os usuários gravados dentro do código">Salvar no Código (.html)</button>'
+      + '<button id="btn-novo-topo">+ Novo Usuário</button>'
+      + '</div></div>';
+  }
+
+  function tabs(){
+    const t = [
+      ['usuarios', 'Usuários, Senhas e Acessos'],
+      ['permissoes', 'Matriz de Permissões'],
+      ['log', 'Histórico de Alterações'],
+      ['config', 'Backup JSON / Sincronizar']
+    ];
+    return '<div class="tabs">' + t.map(([k, l]) =>
+      '<button class="tab ' + (st.view === k ? 'on' : '') + '" data-tab="' + k + '">' + l + '</button>'
+    ).join('') + '</div>';
+  }
+
+  function msgBox(){
+    return st.msg ? '<div class="toast ' + (st.msg.type || '') + '" style="margin:12px 0">' + esc(st.msg.txt) + '</div>' : '';
+  }
+
+  function userForm(){
+    const p = st.form || {};
+    const perfil = p.perfil || 'operador';
+    const perms = p.perms || DEF[perfil] || [];
+    const isMaster = perfil === 'master';
+    return '<div class="card" style="margin:14px 0;display:grid;gap:12px;border-left:4px solid var(--primary)">'
+      + '<h2>' + (st.edit ? 'Editar Usuário Cadastrado' : 'Cadastrar Novo Usuário') + '</h2>'
+      + '<div class="grid2">'
+      + '<div><label>Nome completo</label><input id="f-nome" value="' + esc(p.nome || '') + '" placeholder="Ex.: João da Silva"></div>'
+      + '<div><label>E-mail / Login</label><input id="f-mail" value="' + esc(p.email || '') + '" placeholder="nome@cerealouro.com.br"></div>'
+      + '</div>'
+      + '<div class="grid3">'
+      + '<div><label>Setor / Área</label><input id="f-setor" value="' + esc(p.setor || '') + '" placeholder="Ex.: PCP, Qualidade, TSI"></div>'
+      + '<div><label>Tipo de Acesso (Perfil)</label><select id="f-perfil">'
+      + Object.keys(PROFILES).map(k => '<option value="' + k + '" ' + (perfil === k ? 'selected' : '') + '>' + PROFILES[k] + '</option>').join('')
+      + '</select></div>'
+      + '<div><label>Senha de Acesso</label><input id="f-senha" type="text" value="' + esc(p.senha || '') + '" placeholder="Digite a senha do usuário"></div>'
+      + '</div>'
+      + '<div class="grid2">'
+      + '<div><label>Status</label><select id="f-status">'
+      + ['ativo','bloqueado','inativo'].map(s => '<option value="' + s + '" ' + ((p.status || 'ativo') === s ? 'selected' : '') + '>' + s + '</option>').join('')
+      + '</select></div>'
+      + '<div class="muted" style="align-self:end;padding-bottom:6px">Após cadastrar, clique em <b>Salvar no Código (.html)</b> no topo para gravar definitivamente no arquivo.</div>'
+      + '</div>'
+      + '<div><label>Permissões específicas deste tipo de acesso</label>'
+      + '<div style="border:1px solid var(--border);border-radius:8px;padding:6px 12px;background:var(--input)">'
+      + (isMaster
+        ? '<div class="muted" style="padding:6px 0">Perfil <b>Master</b> possui acesso total a todos os módulos do sistema.</div>'
+        : PERMS.map(x => '<label class="perm"><input type="checkbox" data-perm="' + x.id + '" ' + (perms.includes(x.id) ? 'checked' : '') + '>'
+          + '<span>' + x.t + '<small>' + x.d + '</small></span></label>').join(''))
+      + '</div></div>'
+      + '<div class="row">'
+      + '<button id="f-salvar">' + (st.edit ? 'Salvar Alterações' : 'Cadastrar Usuário') + '</button>'
+      + '<button class="ghost" id="f-cancelar">Cancelar</button>'
+      + '</div></div>';
+  }
+
+  function permSummary(u){
+    if (u.perfil === 'master') return '<span class="perm-tag">Acesso Total</span>';
+    if (!u.perms || !u.perms.length) return '<span class="muted">Sem permissões</span>';
+    return u.perms.map(pid => {
+      const found = PERMS.find(x => x.id === pid);
+      return '<span class="perm-tag">' + esc(found ? found.t : pid) + '</span>';
+    }).join('');
+  }
+
+  function usersView(){
+    const q = st.q.toLowerCase();
+    const all = users().filter(u =>
+      !q ||
+      u.nome.toLowerCase().includes(q) ||
+      u.email.toLowerCase().includes(q) ||
+      (u.setor || '').toLowerCase().includes(q) ||
+      (PROFILES[u.perfil] || '').toLowerCase().includes(q)
+    );
+
+    let h = '<div class="between" style="margin:14px 0">'
+      + '<div class="row">'
+      + '<input id="q" placeholder="Buscar por nome, e-mail, setor ou perfil..." value="' + esc(st.q) + '" style="width:310px">'
+      + '<span class="muted">' + all.length + ' usuário(s) exibido(s)</span>'
+      + '</div>'
+      + '<button class="ghost sm" id="btn-toggle-all-pwd">Mostrar / Ocultar Todas as Senhas</button>'
+      + '</div>';
+
+    if (st.edit !== null || st.form) {
+      h += userForm();
+    }
+
+    h += '<div class="card"><div class="scroll"><table><thead><tr>'
+      + '<th>Usuário</th>'
+      + '<th>E-mail / Login</th>'
+      + '<th>Senha</th>'
+      + '<th>Setor</th>'
+      + '<th>Tipo de Acesso</th>'
+      + '<th>Permissões Liberadas</th>'
+      + '<th>Status</th>'
+      + '<th>Ações</th>'
+      + '</tr></thead><tbody>'
+      + all.map(u => {
+        const showPwd = !!st.revealed[u.id];
+        const masked = '•'.repeat(Math.max(6, (u.senha || '').length));
+        return '<tr>'
+          + '<td><b>' + esc(u.nome) + '</b></td>'
+          + '<td class="muted">' + esc(u.email) + '</td>'
+          + '<td><span class="pwd-box"><span>' + esc(showPwd ? (u.senha || '—') : masked) + '</span>'
+          + '<button type="button" class="pwd-toggle" data-pwd="' + u.id + '">' + (showPwd ? 'Ocultar' : 'Ver') + '</button></span></td>'
+          + '<td class="muted">' + esc(u.setor || '—') + '</td>'
+          + '<td><span class="badge ' + (u.perfil === 'master' ? 'master' : u.perfil === 'admin' ? 'admin' : '') + '">' + esc(PROFILES[u.perfil] || u.perfil) + '</span></td>'
+          + '<td style="max-width:250px">' + permSummary(u) + '</td>'
+          + '<td><span class="dot" style="background:' + (u.status === 'ativo' ? 'var(--success)' : 'var(--error)') + '"></span>' + esc(u.status) + '</td>'
+          + '<td style="white-space:nowrap">'
+          + '<button class="sec sm" data-edit="' + u.id + '">Editar</button> '
+          + '<button class="ghost sm" data-del="' + u.id + '">Excluir</button>'
+          + '</td></tr>';
+      }).join('')
+      + '</tbody></table></div>'
+      + (all.length ? '' : '<div class="muted" style="padding:12px 0">Nenhum usuário encontrado.</div>')
+      + '</div>';
+
+    return h;
+  }
+
+  function saveUser(){
+    const nome = document.getElementById('f-nome').value.trim();
+    const mail = document.getElementById('f-mail').value.trim().toLowerCase();
+    const setor = document.getElementById('f-setor').value.trim();
+    const perfil = document.getElementById('f-perfil').value;
+    const status = document.getElementById('f-status').value;
+    const senha = document.getElementById('f-senha').value.trim();
+    const perms = perfil === 'master'
+      ? PERMS.map(p => p.id)
+      : [...document.querySelectorAll('[data-perm]')].filter(c => c.checked).map(c => c.dataset.perm);
+
+    if (!nome) return flash('Informe o nome completo do usuário.', 'err');
+    if (!mail) return flash('Informe o e-mail ou login de acesso.', 'err');
+    if (!senha) return flash('Informe a senha do usuário.', 'err');
+
+    const all = users();
+    if (all.some(u => u.email === mail && u.id !== st.edit)) {
+      return flash('Já existe um usuário cadastrado com esse e-mail.', 'err');
+    }
+
+    if (!st.edit) {
+      all.push({
+        id: uid(),
+        nome,
+        email: mail,
+        setor,
+        perfil,
+        status,
+        senha,
+        perms,
+        criado: now()
+      });
+      setUsers(all);
+      log('Gestor', 'Novo usuário cadastrado', nome + ' (' + mail + ')');
+      st.edit = null;
+      st.form = null;
+      return flash('Usuário cadastrado! Clique em "Salvar no Código (.html)" para gravar no arquivo.', 'ok');
+    }
+
+    const i = all.findIndex(u => u.id === st.edit);
+    if (i >= 0) {
+      all[i] = {...all[i], nome, email: mail, setor, perfil, status, senha, perms};
+      setUsers(all);
+      log('Gestor', 'Usuário atualizado', nome + ' (' + mail + ')');
+    }
+    st.edit = null;
+    st.form = null;
+    flash('Alterações salvas! Clique em "Salvar no Código (.html)" se quiser exportar o arquivo atualizado.', 'ok');
+  }
+
+  function delUser(id){
+    const all = users();
+    const u = all.find(x => x.id === id);
+    if (!u) return;
+    if (all.length === 1) return flash('Mantenha ao menos um usuário na base.', 'err');
+    if (!confirm('Excluir definitivamente o usuário "' + u.nome + '"?')) return;
+    setUsers(all.filter(x => x.id !== id));
+    log('Gestor', 'Usuário excluído', u.nome + ' (' + u.email + ')');
+    flash('Usuário excluído da base.', 'ok');
+  }
+
+  function permsView(){
+    const all = users();
+    return '<div class="card" style="margin:14px 0"><h2>Matriz de Tipos de Acesso e Permissões</h2>'
+      + '<div class="muted" style="margin:6px 0 12px">Resumo consolidado dos recursos liberados para cada usuário cadastrado.</div>'
+      + '<div class="scroll"><table><thead><tr><th>Usuário</th><th>Tipo de Acesso</th>'
+      + PERMS.map(p => '<th title="' + esc(p.d) + '">' + esc(p.t.split(' ')[0]) + '</th>').join('')
+      + '</tr></thead><tbody>'
+      + all.map(x => '<tr><td><b>' + esc(x.nome) + '</b></td>'
+        + '<td><span class="badge ' + (x.perfil === 'master' ? 'master' : x.perfil === 'admin' ? 'admin' : '') + '">' + esc(PROFILES[x.perfil] || x.perfil) + '</span></td>'
+        + PERMS.map(p => '<td>' + (x.perfil === 'master'
+          ? '<span style="color:var(--success);font-weight:700">Total</span>'
+          : (x.perms.includes(p.id) ? '<span style="color:var(--success);font-weight:700">Sim</span>' : '<span class="muted">—</span>')) + '</td>').join('')
+        + '</tr>').join('')
+      + '</tbody></table></div></div>';
+  }
+
+  function logView(){
+    const l = logs().filter(x => {
+      const q = st.lq.toLowerCase();
+      return !q || x.acao.toLowerCase().includes(q) || x.ator.toLowerCase().includes(q) || (x.alvo || '').toLowerCase().includes(q);
+    });
+    return '<div class="between" style="margin:14px 0">'
+      + '<input id="lq" placeholder="Filtrar histórico por ação ou usuário..." value="' + esc(st.lq) + '" style="max-width:320px">'
+      + '<span class="muted">' + l.length + ' registro(s)</span></div>'
+      + '<div class="card"><div class="scroll"><table><thead><tr><th>Data / Hora</th><th>Ação</th><th>Responsável</th><th>Detalhe</th></tr></thead><tbody>'
+      + (l.length ? l.map(x => '<tr><td class="muted" style="white-space:nowrap">' + dt(x.ts) + '</td>'
+        + '<td>' + esc(x.acao) + '</td>'
+        + '<td class="muted">' + esc(x.ator) + '</td>'
+        + '<td class="muted">' + esc(x.alvo || '—') + '</td></tr>').join('')
+        : '<tr><td colspan="4" class="muted">Nenhuma alteração registrada.</td></tr>')
+      + '</tbody></table></div></div>';
+  }
+
+  function configView(){
+    return '<div class="card" style="margin:14px 0;display:grid;gap:12px"><h2>Sincronização e Backup da Base</h2>'
+      + '<div class="muted">Total de <b>' + users().length + '</b> usuário(s) salvos atualmente na memória local do navegador.</div>'
+      + '<div class="row">'
+      + '<button id="cfg-download-html">Salvar no Código (.html)</button>'
+      + '<button class="sec" id="export">Exportar JSON</button>'
+      + '<button class="sec" id="import-open">Importar JSON</button>'
+      + '<button class="ghost" id="reload-embedded">Restaurar do Código Original</button>'
+      + '</div>'
+      + (st.imp !== null
+        ? '<div><label>Cole o JSON da base de usuários</label><textarea id="imp-txt" rows="7">' + esc(st.imp) + '</textarea>'
+          + '<div class="row" style="margin-top:8px"><button id="import-run">Aplicar Importação</button>'
+          + '<button class="ghost" id="import-cancel">Cancelar</button></div></div>'
+        : '')
+      + '<div id="exp-box"></div>'
+      + '</div>';
+  }
+
+  function exportJson(){
+    const data = JSON.stringify({sistema:'Central de Gestão PCP - Monitoramento de Sementes', exportado: now(), usuarios: users()}, null, 2);
+    const box = document.getElementById('exp-box');
+    box.innerHTML = '<label>JSON da Base de Usuários</label><textarea rows="8">' + esc(data) + '</textarea>'
+      + '<div class="row" style="margin-top:8px"><button class="sm" id="copy">Copiar JSON</button></div>';
+    document.getElementById('copy').onclick = () => {
+      navigator.clipboard.writeText(data).then(
+        () => flash('JSON copiado para a área de transferência.', 'ok'),
+        () => flash('Selecione o texto e copie manualmente.', 'err')
+      );
+    };
+  }
+
+  function importJson(){
+    try {
+      const obj = JSON.parse(document.getElementById('imp-txt').value);
+      const list = obj.usuarios || obj;
+      if (!Array.isArray(list) || !list.length) throw 0;
+      const clean = list.filter(u => u.nome && u.email).map(u => ({
+        id: u.id || uid(),
+        nome: u.nome,
+        email: String(u.email).toLowerCase(),
+        setor: u.setor || '',
+        perfil: PROFILES[u.perfil] ? u.perfil : 'operador',
+        status: ['ativo','bloqueado','inativo'].includes(u.status) ? u.status : 'ativo',
+        senha: u.senha || '123456',
+        perms: Array.isArray(u.perms) ? u.perms : (DEF[u.perfil] || DEF.operador),
+        criado: u.criado || now()
+      }));
+      if (!clean.length) throw 0;
+      setUsers(clean);
+      log('Gestor', 'Base importada via JSON', clean.length + ' usuário(s)');
+      st.imp = null;
+      flash('Importação concluída: ' + clean.length + ' usuário(s).', 'ok');
+    } catch (e) {
+      flash('JSON inválido. Verifique o formato.', 'err');
+    }
+  }
+
+  function render(){
+    let body = '';
+    if (st.view === 'usuarios') body = usersView();
+    else if (st.view === 'permissoes') body = permsView();
+    else if (st.view === 'log') body = logView();
+    else if (st.view === 'config') body = configView();
+
+    app.innerHTML = header() + tabs() + msgBox() + body;
+
+    document.getElementById('btn-download-html').onclick = downloadUpdatedHtml;
+    document.getElementById('btn-novo-topo').onclick = () => {
+      st.view = 'usuarios';
+      st.edit = null;
+      st.form = {perfil: 'operador', status: 'ativo', perms: DEF.operador};
+      render();
+    };
+
+    document.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => {
+      st.view = b.dataset.tab;
+      st.edit = null;
+      st.form = null;
+      render();
+    });
+
+    if (st.view === 'usuarios') {
+      const q = document.getElementById('q');
+      if (q) q.oninput = () => { st.q = q.value; render(); document.getElementById('q').focus(); };
+
+      const toggleAll = document.getElementById('btn-toggle-all-pwd');
+      if (toggleAll) {
+        toggleAll.onclick = () => {
+          const all = users();
+          const anyHidden = all.some(u => !st.revealed[u.id]);
+          all.forEach(u => { st.revealed[u.id] = anyHidden; });
+          render();
+        };
+      }
+
+      document.querySelectorAll('[data-pwd]').forEach(b => b.onclick = () => {
+        const id = b.dataset.pwd;
+        st.revealed[id] = !st.revealed[id];
+        render();
+      });
+
+      document.querySelectorAll('[data-edit]').forEach(b => b.onclick = () => {
+        st.edit = b.dataset.edit;
+        const found = users().find(x => x.id === b.dataset.edit);
+        st.form = found ? JSON.parse(JSON.stringify(found)) : null;
+        render();
+      });
+
+      document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => delUser(b.dataset.del));
+
+      const sel = document.getElementById('f-perfil');
+      if (sel) sel.onchange = () => {
+        st.form = {
+          ...st.form,
+          nome: document.getElementById('f-nome').value,
+          email: document.getElementById('f-mail').value,
+          setor: document.getElementById('f-setor').value,
+          status: document.getElementById('f-status').value,
+          senha: document.getElementById('f-senha').value,
+          perfil: sel.value,
+          perms: DEF[sel.value] || []
+        };
+        render();
+      };
+
+      const sv = document.getElementById('f-salvar');
+      if (sv) sv.onclick = saveUser;
+
+      const cc = document.getElementById('f-cancelar');
+      if (cc) cc.onclick = () => { st.edit = null; st.form = null; render(); };
+    }
+
+    if (st.view === 'log') {
+      const lq = document.getElementById('lq');
+      if (lq) lq.oninput = () => { st.lq = lq.value; render(); document.getElementById('lq').focus(); };
+    }
+
+    if (st.view === 'config') {
+      document.getElementById('cfg-download-html').onclick = downloadUpdatedHtml;
+      document.getElementById('export').onclick = exportJson;
+      document.getElementById('import-open').onclick = () => { st.imp = ''; render(); };
+      const ir = document.getElementById('import-run');
+      if (ir) ir.onclick = importJson;
+      const ic = document.getElementById('import-cancel');
+      if (ic) ic.onclick = () => { st.imp = null; render(); };
+      document.getElementById('reload-embedded').onclick = () => {
+        if (!confirm('Descartar alterações temporárias do navegador e recarregar apenas os usuários gravados dentro deste arquivo HTML?')) return;
+        const base = getEmbeddedUsers();
+        setUsers(base);
+        log('Gestor', 'Base sincronizada com o bloco embutido no HTML', base.length + ' usuário(s)');
+        flash('Base restaurada a partir dos dados gravados no código HTML.', 'ok');
+      };
+    }
+  }
+
+  initStore();
+  render();
+})();
+</script>
+</body>
+</html>
